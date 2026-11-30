@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dolabım Paneli</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg:#F7F4EE; --ink:#2B2621; --soft:#6B6258; --line:#E6DDD1; --card:#FFFFFF; --vurgu:#7A5230; --vurgu-acik:#E9DCCB; --iyi:#2F7D4F; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1A1714; --ink:#F2EDE6; --soft:#B5ABA0; --line:#332D26; --card:#231F1B; --vurgu:#D9A877; --vurgu-acik:#3A2F25; --iyi:#6CC28F; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    main { max-width:1080px; margin:0 auto; padding:32px 16px 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+    h1 { font-size:1.6rem; margin:0; }
+    h2 { font-size:1rem; margin:0 0 12px; }
+    .alt { color:var(--soft); font-size:.9rem; }
+    button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:8px 14px; cursor:pointer; }
+    button.ana { background:var(--vurgu); border-color:var(--vurgu); color:var(--bg); font-weight:600; }
+    button:hover { filter:brightness(.97); }
+    .kart { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+    .karsilama { max-width:420px; margin:12vh auto 0; text-align:center; }
+    .karsilama p { color:var(--soft); }
+    .sayilar { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:12px; }
+    .sayi b { display:block; font-size:1.8rem; line-height:1.2; font-variant-numeric:tabular-nums; }
+    .sayi span { color:var(--soft); font-size:.85rem; }
+    .izgara { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    @media (max-width:760px) { .izgara { grid-template-columns:1fr; } }
+    .cubuk { display:grid; grid-template-columns:110px 1fr 36px; align-items:center; gap:8px; margin:6px 0; font-size:.9rem; }
+    .cubuk .ad { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .cubuk .iz { height:10px; background:var(--vurgu-acik); border-radius:6px; overflow:hidden; }
+    .cubuk .dol { height:100%; background:var(--vurgu); border-radius:6px; }
+    .cubuk .n { text-align:right; font-variant-numeric:tabular-nums; color:var(--soft); }
+    .gunler { display:flex; align-items:flex-end; gap:4px; height:120px; padding-top:8px; }
+    .gun { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:4px; }
+    .gun .s { width:100%; background:var(--vurgu); border-radius:4px 4px 0 0; min-height:2px; }
+    .gun small { color:var(--soft); font-size:.65rem; }
+    table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    th { color:var(--soft); font-weight:500; cursor:pointer; user-select:none; }
+    td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; }
+    .tablo { overflow-x:auto; }
+    .rozet { display:inline-block; font-size:.72rem; padding:1px 7px; border-radius:999px; background:var(--vurgu-acik); color:var(--ink); }
+    .aktif { color:var(--iyi); }
+    .araclar { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:8px; }
+    input[type=search] { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); min-width:200px; }
+    .hata { color:#B3261E; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Dolabım Paneli</h1>
+      <div class="alt" id="durum">Bağlanıyor…</div>
+    </div>
+    <div id="hesap" hidden>
+      <span class="alt" id="eposta"></span>
+      <button id="cikis">Çıkış yap</button>
+    </div>
+  </header>
+
+  <section id="giris" class="kart karsilama" hidden>
+    <h2>Yönetici girişi</h2>
+    <p>Bu panel Dolabım'ın anonim kullanım istatistiklerini gösterir. Verileri yalnızca yetkili Google hesabı görebilir.</p>
+    <button class="ana" id="girisBtn">Google ile giriş yap</button>
+    <p class="hata" id="girisHata" hidden></p>
+  </section>
+
+  <section id="yetkisiz" class="kart karsilama" hidden>
+    <h2>Yetkin yok</h2>
+    <p>Bu hesabın panele erişim izni yok. Farklı bir hesapla giriş yapmayı dene.</p>
+    <button id="baskaHesap">Başka hesapla giriş yap</button>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="sayilar">
+      <div class="kart sayi"><b id="kToplam">0</b><span>Toplam cihaz</span></div>
+      <div class="kart sayi"><b id="kBugun">0</b><span>Bugün aktif</span></div>
+      <div class="kart sayi"><b id="kHafta">0</b><span>Son 7 günde aktif</span></div>
+      <div class="kart sayi"><b id="kAy">0</b><span>Son 30 günde aktif</span></div>
+      <div class="kart sayi"><b id="kKiyafet">0</b><span>Toplam kıyafet</span></div>
+      <div class="kart sayi"><b id="kKombin">0</b><span>Toplam kombin</span></div>
+      <div class="kart sayi"><b id="kOrt">0</b><span>Cihaz başına kıyafet</span></div>
+      <div class="kart sayi"><b id="kValiz">0</b><span>Valiz modu kullanan</span></div>
+    </div>
+
+    <div class="izgara">
+      <div class="kart">
+        <h2>Son 14 gün: son görülme</h2>
+        <div class="gunler" id="gunler"></div>
+        <div class="alt" style="margin-top:8px">Her cihaz yalnızca en son açtığı günde sayılır.</div>
+      </div>
+      <div class="kart">
+        <h2>Şehirler</h2>
+        <div id="sehirler"></div>
+      </div>
+    </div>
+
+    <div class="izgara">
+      <div class="kart">
+        <h2>Özellik kullanımı</h2>
+        <div id="ozellikler"></div>
+      </div>
+      <div class="kart">
+        <h2>Dolap büyüklüğü (kıyafet sayısı)</h2>
+        <div id="dagilim"></div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <div class="araclar">
+        <h2 style="margin:0">Cihazlar</h2>
+        <input type="search" id="ara" placeholder="Şehir ya da kimlik ara">
+      </div>
+      <div class="tablo">
+        <table>
+          <thead><tr>
+            <th data-s="id">Cihaz</th>
+            <th data-s="city">Şehir</th>
+            <th data-s="clothingCount" class="r">Kıyafet</th>
+            <th data-s="outfitCount" class="r">Kombin</th>
+            <th data-s="hasPackingTrip">Valiz</th>
+            <th data-s="googleConnected">Google</th>
+            <th data-s="lastActive">Son görülme</th>
+          </tr></thead>
+          <tbody id="satirlar"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+  import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js';
+
+  // Firebase web yapılandırması herkese açık olacak şekilde tasarlanmıştır; erişimi veritabanı kuralları korur.
+  const app = initializeApp({
+    apiKey: 'AIzaSyCByoIjJXsALKGl1_I8qXYHCNvUV5L_y_w',
+    authDomain: 'sanguine-anthem-514510-d5.firebaseapp.com',
+    databaseURL: 'https://sanguine-anthem-514510-d5-default-rtdb.firebaseio.com',
+    projectId: 'sanguine-anthem-514510-d5',
+    appId: '1:721201476859:web:35480c934f3809cec3ac5e',
+  });
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+  const $ = (id) => document.getElementById(id);
+  const goster = (id) => ['giris', 'yetkisiz', 'panel'].forEach((k) => ($(k).hidden = k !== id));
+  const sayi = (n) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(n);
+  const kacis = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let kayitlar = [];
+  let sirala = { alan: 'lastActive', ters: true };
+  let dinleyiciKapat = null;
+
+  async function girisYap() {
+    $('girisHata').hidden = true;
+    try {
+      const p = new GoogleAuthProvider();
+      p.setCustomParameters({ prompt: 'select_account' });
+      await signInWithPopup(auth, p);
+    } catch (e) {
+      $('girisHata').textContent = 'Giriş yapılamadı: ' + (e.code || e.message);
+      $('girisHata').hidden = false;
+    }
+  }
+  $('girisBtn').onclick = girisYap;
+  $('baskaHesap').onclick = async () => { await signOut(auth); girisYap(); };
+  $('cikis').onclick = () => signOut(auth);
+
+  onAuthStateChanged(auth, (u) => {
+    if (dinleyiciKapat) { dinleyiciKapat(); dinleyiciKapat = null; }
+    if (!u) {
+      $('hesap').hidden = true;
+      $('durum').textContent = 'Giriş yapılmadı';
+      goster('giris');
+      return;
+    }
+    $('hesap').hidden = false;
+    $('eposta').textContent = u.email + ' ';
+    $('durum').textContent = 'Veriler yükleniyor…';
+    dinleyiciKapat = onValue(ref(db, 'users'), (snap) => {
+      const v = snap.val() || {};
+      kayitlar = Object.entries(v).map(([anahtar, x]) => normallestir(anahtar, x || {}));
+      $('durum').textContent = 'Canlı · son güncelleme ' + new Date().toLocaleTimeString('tr-TR');
+      goster('panel');
+      ciz();
+    }, (e) => {
+      $('durum').textContent = 'Erişim reddedildi';
+      goster('yetkisiz');
+    });
+  });
+
+  // Yalnızca anonim alanlar okunur; eski sürümlerden kalan ad/e-posta alanları gösterilmez.
+  function normallestir(anahtar, x) {
+    const son = new Date(x.lastActive);
+    return {
+      id: anahtar,
+      eski: !/^d-[0-9a-f-]{36}$/.test(anahtar),
+      city: typeof x.city === 'string' && x.city.trim() ? x.city.trim() : 'Bilinmiyor',
+      clothingCount: Number(x.clothingCount) || 0,
+      outfitCount: Number(x.outfitCount) || 0,
+      hasPackingTrip: x.hasPackingTrip === true,
+      googleConnected: x.googleConnected === true,
+      lastActive: isNaN(son) ? new Date(0) : son,
+    };
+  }
+
+  const gunBasi = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const gunFarki = (a, b) => Math.round((gunBasi(a) - gunBasi(b)) / 86400000);
+
+  function ciz() {
+    const simdi = new Date();
+    const k = kayitlar;
+    const aktif = (g) => k.filter((x) => gunFarki(simdi, x.lastActive) < g).length;
+    const kiyafet = k.reduce((t, x) => t + x.clothingCount, 0);
+    $('kToplam').textContent = sayi(k.length);
+    $('kBugun').textContent = sayi(aktif(1));
+    $('kHafta').textContent = sayi(aktif(7));
+    $('kAy').textContent = sayi(aktif(30));
+    $('kKiyafet').textContent = sayi(kiyafet);
+    $('kKombin').textContent = sayi(k.reduce((t, x) => t + x.outfitCount, 0));
+    $('kOrt').textContent = sayi(k.length ? kiyafet / k.length : 0);
+    $('kValiz').textContent = sayi(k.filter((x) => x.hasPackingTrip).length);
+
+    // Son 14 gün
+    const gunler = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(simdi); d.setDate(d.getDate() - i);
+      gunler.push({ d, n: k.filter((x) => gunFarki(d, x.lastActive) === 0).length });
+    }
+    const enCok = Math.max(1, ...gunler.map((g) => g.n));
+    $('gunler').innerHTML = gunler.map((g) =>
+      `<div class="gun" title="${g.d.toLocaleDateString('tr-TR')}: ${g.n} cihaz"><div class="s" style="height:${(g.n / enCok) * 85}%"></div><small>${g.d.getDate()}</small></div>`
+    ).join('');
+
+    // Şehirler
+    const sehir = {};
+    k.forEach((x) => (sehir[x.city] = (sehir[x.city] || 0) + 1));
+    $('sehirler').innerHTML = cubuklar(Object.entries(sehir).sort((a, b) => b[1] - a[1]).slice(0, 10)) || '<div class="alt">Henüz veri yok.</div>';
+
+    // Özellikler
+    const oran = (n) => (k.length ? n : 0);
+    $('ozellikler').innerHTML = cubuklar([
+      ['En az 1 kıyafet', oran(k.filter((x) => x.clothingCount > 0).length)],
+      ['En az 1 kombin', oran(k.filter((x) => x.outfitCount > 0).length)],
+      ['Valiz modu', oran(k.filter((x) => x.hasPackingTrip).length)],
+      ['Google yedeği', oran(k.filter((x) => x.googleConnected).length)],
+    ], k.length);
+
+    // Dolap büyüklüğü
+    const kova = [['0', 0, 0], ['1–5', 1, 5], ['6–15', 6, 15], ['16–40', 16, 40], ['41+', 41, Infinity]];
+    $('dagilim').innerHTML = cubuklar(kova.map(([ad, a, b]) => [ad, k.filter((x) => x.clothingCount >= a && x.clothingCount <= b).length]), k.length);
+
+    tablo();
+  }
+
+  function cubuklar(satirlar, ust) {
+    const max = ust || Math.max(1, ...satirlar.map((s) => s[1]));
+    return satirlar.map(([ad, n]) =>
+      `<div class="cubuk"><span class="ad" title="${kacis(ad)}">${kacis(ad)}</span><div class="iz"><div class="dol" style="width:${max ? (n / max) * 100 : 0}%"></div></div><span class="n">${n}</span></div>`
+    ).join('');
+  }
+
+  function goreli(d) {
+    if (d.getTime() === 0) return '—';
+    const f = gunFarki(new Date(), d);
+    if (f === 0) return 'bugün ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    if (f === 1) return 'dün';
+    if (f < 30) return f + ' gün önce';
+    return d.toLocaleDateString('tr-TR');
+  }
+
+  function tablo() {
+    const q = $('ara').value.trim().toLocaleLowerCase('tr-TR');
+    const { alan, ters } = sirala;
+    const liste = kayitlar
+      .filter((x) => !q || x.city.toLocaleLowerCase('tr-TR').includes(q) || x.id.toLowerCase().includes(q))
+      .sort((a, b) => {
+        const va = a[alan], vb = b[alan];
+        const c = va instanceof Date ? va - vb : typeof va === 'string' ? va.localeCompare(vb, 'tr') : Number(va) - Number(vb);
+        return ters ? -c : c;
+      });
+    const bugun = new Date();
+    $('satirlar').innerHTML = liste.map((x) => `<tr>
+      <td title="${kacis(x.id)}">${kacis(x.eski ? 'eski kayıt' : x.id.slice(2, 10))}${x.eski ? ' <span class="rozet">eski sürüm</span>' : ''}</td>
+      <td>${kacis(x.city)}</td>
+      <td class="r">${x.clothingCount}</td>
+      <td class="r">${x.outfitCount}</td>
+      <td>${x.hasPackingTrip ? 'Var' : '—'}</td>
+      <td>${x.googleConnected ? 'Bağlı' : '—'}</td>
+      <td class="${gunFarki(bugun, x.lastActive) === 0 ? 'aktif' : ''}">${goreli(x.lastActive)}</td>
+    </tr>`).join('') || '<tr><td colspan="7" class="alt">Kayıt yok.</td></tr>';
+  }
+
+  $('ara').addEventListener('input', tablo);
+  document.querySelectorAll('th[data-s]').forEach((th) => th.addEventListener('click', () => {
+    const a = th.dataset.s;
+    sirala = { alan: a, ters: sirala.alan === a ? !sirala.ters : true };
+    tablo();
+  }));
+</script>
+</body>
+</html>

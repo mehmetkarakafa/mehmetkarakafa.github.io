@@ -26,60 +26,55 @@
 <body>
 <main>
   <h1>Dolabım Gizlilik Politikası</h1>
-  <p class="tarih">Son güncelleme: 30 Kasım 2026</p>
+  <p class="tarih">Son güncelleme: 1 Aralık 2026 (sürüm 1.0.0+5)</p>
 
   <div class="kutu">
-    <p><strong>Kısaca:</strong> Dolabım hesap açtırmaz, reklam ve üçüncü taraf analiz aracı içermez, verilerinizi satmaz. Uygulamanın kaç kişi tarafından kullanıldığını görmek için yalnızca kimliğinizi içermeyen anonim bir kullanım özeti toplanır (6. madde). Kıyafet fotoğraflarınız, kombinleriniz ve planlarınız telefonunuzda saklanır. Bazı özellikler çalışmak için aşağıda açıklanan Google ve Open-Meteo hizmetlerine sınırlı veri gönderir.</p>
+    <p><strong>Kısaca:</strong> Dolabım hesap açtırmaz; reklam, analiz, çökme raporu veya izleme aracı içermez ve arka planda geliştiriciye hiçbir veri göndermez. Kıyafet fotoğraflarınız, kombinleriniz ve planlarınız yalnızca telefonunuzda saklanır. Yalnızca sizin başlattığınız birkaç işlem (hava durumu, isteğe bağlı Drive yedeği, yapay zekâ modelinin ilk indirilmesi) internet kullanır; bunlar aşağıda tek tek açıklanmıştır.</p>
   </div>
 
   <h2>1. Telefonunuzda saklanan veriler</h2>
-  <p>Eklediğiniz kıyafet fotoğrafları, kıyafet bilgileri (ad, kategori, renk), kombinler, takvim planları ve ayarlar yalnızca cihazınızda, uygulamanın kendi depolama alanında tutulur. Bu verilere geliştirici olarak erişimim yoktur.</p>
+  <p>Eklediğiniz kıyafet fotoğrafları, kıyafet bilgileri (ad, kategori, renk), kombinler, takvim planları, profil ve ayarlar yalnızca cihazınızda, uygulamanın kendi depolama alanında tutulur. Bu verilere geliştirici olarak erişimim yoktur.</p>
 
-  <h2>2. Kamera ve fotoğraflar</h2>
-  <p>Kamera veya galeri yalnızca siz kıyafet eklemek istediğinizde, seçtiğiniz fotoğraf için kullanılır. Arka plan silme ve kıyafet tanıma öncelikle telefondaki yapay zekâ modelleriyle (Google ML Kit, MediaPipe) cihaz üzerinde yapılır.</p>
+  <h2>2. Kamera, fotoğraflar ve yapay zekâ</h2>
+  <p>Kamera veya galeri yalnızca siz kıyafet eklemek istediğinizde, seçtiğiniz fotoğraflar için kullanılır. Arka plan silme ve kıyafetin adını/kategorisini önerme tamamen telefondaki yapay zekâ modelleriyle (Google ML Kit, MediaPipe) cihaz üzerinde yapılır. <strong>Fotoğraflarınız hiçbir sunucuya gönderilmez.</strong></p>
 
-  <h2>3. Google Gemini ile kıyafet tanıma</h2>
-  <p>Günlük kullanım hakkı varsa, kıyafeti daha iyi kesmek ve adını/kategorisini önermek için eklediğiniz fotoğraf Google'ın Gemini API hizmetine gönderilir. Fotoğraf yalnızca bu işlem için gönderilir; uygulama sonucu alıp cihazda saklar. Gönderilen içerik Google'ın <a href="https://ai.google.dev/gemini-api/terms">Gemini API Ek Hizmet Şartları</a> ve <a href="https://policies.google.com/privacy">Gizlilik Politikası</a>'na tabidir; ücretsiz katmanda Google bu içeriği hizmetlerini geliştirmek için kullanabilir. Bu nedenle kıyafet fotoğraflarında yüz veya kişisel bilgi bulunmamasına dikkat etmenizi öneririz. Hak dolduğunda veya internet olmadığında yalnızca telefondaki yapay zekâ kullanılır.</p>
+  <h2>3. Konum ve hava durumu</h2>
+  <p>Ana sayfadaki hava durumu için isteğe bağlı olarak yaklaşık konum izni istenir. "Konumumu kullan" derseniz yaklaşık koordinatlarınız hava tahmini için <a href="https://open-meteo.com/">Open-Meteo</a>'ya, koordinatı şehir adına çevirmek için <a href="https://www.bigdatacloud.com/">BigDataCloud</a>'a gönderilir. Şehri elle ararsanız yalnızca yazdığınız şehir adı Open-Meteo'ya gönderilir. Bu bilgiler yalnızca o isteği yanıtlamak için kullanılır; uygulama konum geçmişi tutmaz ve konumu arka planda izlemez. Konum izni vermeden şehri elle seçebilirsiniz.</p>
 
-  <h2>4. Konum ve hava durumu</h2>
-  <p>Ana sayfadaki hava durumu için isteğe bağlı olarak yaklaşık konum izni istenir. İzin verirseniz yaklaşık koordinatlarınız, hava tahmini almak için <a href="https://open-meteo.com/">Open-Meteo</a> hizmetine gönderilir. Şehri elle ararsanız yazdığınız şehir adı Open-Meteo'ya gönderilir. Konum izni vermeden şehri elle seçebilirsiniz. Konum arka planda izlenmez.</p>
-
-  <h2>5. Google Drive yedeği (isteğe bağlı)</h2>
+  <h2>4. Google Drive yedeği (isteğe bağlı)</h2>
   <p>Ayarlar &gt; Yedekleme'den Google hesabınızla giriş yaparsanız yedek dosyası <strong>kendi Google Drive'ınızda</strong>, yalnızca Dolabım'ın erişebildiği gizli uygulama klasöründe (appDataFolder) saklanır. Uygulama yalnızca bu klasöre erişim izni ister; Drive'ınızdaki diğer dosyaları göremez. Yedek geliştiricinin sunucusuna gönderilmez.</p>
 
-  <h2>6. Anonim kullanım istatistiği</h2>
-  <p>Uygulama açıldığında, kaç kişinin Dolabım'ı kullandığını ve hangi özelliklerin işe yaradığını görebilmem için geliştiricinin Google Firebase veritabanına küçük bir özet gönderilir. Bu özet yalnızca şunları içerir: uygulamanın ilk açılışta oluşturduğu rastgele cihaz kimliği, ana sayfada seçili şehir adı, kayıtlı kıyafet ve kombin sayısı, Google hesabı bağlı olup olmadığı, valiz listesi olup olmadığı ve son kullanım zamanı.</p>
-  <p>Adınız, e-posta adresiniz, fotoğraflarınız, kıyafet bilgileriniz, konum koordinatlarınız veya telefonunuzun donanım kimlikleri <strong>gönderilmez</strong>. Bu veriler yalnızca istatistik (analiz) amacıyla kullanılır, satılmaz, reklam için kullanılmaz ve başkalarıyla paylaşılmaz. Veritabanını yalnızca geliştirici okuyabilir.</p>
-
-  <h2>7. Diğer bağlantılar</h2>
+  <h2>5. Diğer bağlantılar</h2>
   <ul>
-    <li><strong>Model indirme:</strong> İlk kıyafet eklemede kıyafet ayırma modeli Google sunucularından (storage.googleapis.com) indirilir. Bu sırada kişisel veri gönderilmez.</li>
+    <li><strong>Model indirme:</strong> İlk kıyafet eklemede kıyafet ayırma modeli Google sunucularından (storage.googleapis.com) bir kez indirilir. Bu sırada kişisel veri gönderilmez.</li>
+    <li><strong>Geri bildirim:</strong> Ayarlar'daki geri bildirim formu, yazdığınız mesajı telefonunuzdaki e-posta uygulamasında taslak olarak açar. Mesaj yalnızca siz e-posta uygulamasından gönderirseniz bana ulaşır; uygulama kendisi hiçbir şey göndermez.</li>
     <li><strong>Paylaşma:</strong> Bir kombini paylaştığınızda görsel, seçtiğiniz uygulamaya Android paylaşma menüsü üzerinden iletilir.</li>
     <li><strong>Bildirimler:</strong> Hatırlatmalar telefonda yerel olarak oluşturulur; bildirim sunucusu kullanılmaz.</li>
   </ul>
 
-  <h2>8. Paylaşılmayan veriler</h2>
-  <p>Uygulamada reklam, üçüncü taraf analiz, çökme raporu veya izleme aracı yoktur; 6. maddedeki anonim özet dışında kullanım verisi toplanmaz. Verileriniz satılmaz ve yukarıda sayılanlar dışında üçüncü taraflarla paylaşılmaz. Tüm bağlantılar şifreli (HTTPS) yapılır.</p>
+  <h2>6. Toplanmayan ve paylaşılmayan veriler</h2>
+  <p>Uygulamada reklam, analiz, çökme raporu veya izleme aracı yoktur; kullanım istatistiği toplanmaz. Verileriniz satılmaz ve yukarıda sayılan hizmetler dışında kimseyle paylaşılmaz. Tüm bağlantılar şifreli (HTTPS) yapılır.</p>
 
-  <h2>9. Verilerinizi silme</h2>
+  <h2>7. Verilerinizi silme</h2>
   <ul>
     <li>Kıyafet, kombin ve planları uygulama içinden tek tek silebilirsiniz.</li>
+    <li>Ayarlar &gt; Gizlilik ve Veri &gt; <strong>Tüm yerel verileri sil</strong> ile bu cihazdaki kıyafetleri, kombinleri, takvimi ve profili tek seferde temizleyebilirsiniz.</li>
     <li>Uygulamayı kaldırdığınızda telefondaki tüm Dolabım verileri silinir.</li>
-    <li>Anonim kullanım özetinin silinmesini istiyorsanız aşağıdaki e-posta adresine yazmanız yeterli; kayıt 30 gün içinde silinir. Uygulamayı kaldırdığınızda yeni özet gönderilmez.</li>
     <li>Drive yedeğini silmek için Google Drive &gt; Ayarlar &gt; Uygulamaları yönet &gt; Dolabım &gt; "Gizli uygulama verilerini sil" seçeneğini kullanabilirsiniz.</li>
+    <li>Geliştiricinin sunucusunda size ait veri tutulmaz; yine de bir sorunuz olursa aşağıdaki adrese yazabilirsiniz.</li>
   </ul>
 
-  <h2>10. Çocuklar</h2>
+  <h2>8. Çocuklar</h2>
   <p>Dolabım 13 yaşın altındaki çocuklara yönelik değildir ve bilerek çocuklardan veri toplamaz.</p>
 
-  <h2>11. Değişiklikler ve iletişim</h2>
+  <h2>9. Değişiklikler ve iletişim</h2>
   <p>Bu politika değişirse güncel hali bu sayfada yayınlanır ve üstteki tarih güncellenir. Sorularınız için: <a href="mailto:mehmetcankarakafa@gmail.com">mehmetcankarakafa@gmail.com</a></p>
 
   <hr>
 
   <h1 lang="en" style="font-size:1.5rem">Privacy Policy (English summary)</h1>
   <div lang="en">
-    <p>Dolabım requires no account and contains no ads or third-party analytics/tracking. To count active users, the app sends an anonymous usage summary to the developer's Firebase database: a random install ID, the selected city name, the number of saved clothes and outfits, whether a Google account and a packing list exist, and the last-used time. No name, email, photos, coordinates or hardware IDs are sent; you can ask for this record to be deleted by email. Your clothing photos, outfits, plans and settings are stored only on your device. When daily quota is available, a photo you add is sent to Google's Gemini API to cut out and label the garment (subject to Google's Gemini API terms; on the free tier Google may use content to improve its services). If you grant approximate location, coordinates (or a city name you type) are sent to Open-Meteo for the weather forecast. Optional backups are stored in your own Google Drive's hidden app folder, which only Dolabım can access. Data is never sold. Uninstalling the app deletes all local data; the Drive backup can be removed from Drive &gt; Settings &gt; Manage apps. Contact: <a href="mailto:mehmetcankarakafa@gmail.com">mehmetcankarakafa@gmail.com</a></p>
+    <p>Dolabım requires no account, contains no ads, analytics, crash reporting or tracking, and sends no data to the developer in the background. Your clothing photos, outfits, plans and settings are stored only on your device, and background removal and garment labeling run entirely on-device (Google ML Kit, MediaPipe); photos are never uploaded. If you tap "use my location", approximate coordinates are sent to Open-Meteo for the weather forecast and to BigDataCloud to resolve the city name; a city name you type is sent to Open-Meteo. No location history is kept. Optional backups are stored in your own Google Drive's hidden app folder, which only Dolabım can access. The in-app feedback form opens a draft in your own email app. Data is never sold. You can erase everything with Settings &gt; Privacy &amp; Data &gt; Delete all local data or by uninstalling the app; the Drive backup can be removed from Drive &gt; Settings &gt; Manage apps. Contact: <a href="mailto:mehmetcankarakafa@gmail.com">mehmetcankarakafa@gmail.com</a></p>
   </div>
 </main>
 </body>
